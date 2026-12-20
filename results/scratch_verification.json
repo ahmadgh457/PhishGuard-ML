@@ -1,0 +1,13 @@
+{
+  "k": 15,
+  "train_records": 4000,
+  "validation_records": 1000,
+  "label_agreement": 0.998,
+  "probability_agreement": 0.977,
+  "score_mae": 0.0015333333333333332,
+  "score_difference_count": 23,
+  "boundary_tie_count_among_differences": 23,
+  "scratch_f1": 0.7469553450608931,
+  "library_f1": 0.747638326585695,
+  "untied_toy_predictions_equal": true
+}
