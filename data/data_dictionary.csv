@@ -1,0 +1,49 @@
+column,meaning,role
+host_length,Normalized hostname length,numeric input
+host_dots,Number of hostname separators,numeric input
+host_hyphens,Hyphen count,numeric input
+host_digit_ratio,Proportion of digits,numeric input
+ip_host,One for an IP address literal,numeric input
+longest_label,Length of the longest dot-separated component,numeric input
+shortest_label,Length of the shortest component,numeric input
+suffix_length,Length of the final component,numeric input
+max_digit_run,Longest contiguous run of digits,numeric input
+unique_ratio,Distinct characters divided by hostname length,numeric input
+entropy,Character entropy in bits,numeric input
+vowel_ratio,Fraction of ASCII vowels,numeric input
+repeat_run,Longest run of the same character,numeric input
+transitions,Number of adjacent letter-to-digit or digit-to-letter changes,numeric input
+subdomain_length,"Characters preceding the last two components, including separators",numeric input
+max_alpha_run,Longest contiguous run of ASCII letters,numeric input
+stem_length,Length of the component immediately before the last dot,numeric input
+stem_digits,Digits in that component,numeric input
+stem_hyphens,Hyphens in that component,numeric input
+consonant_run,Longest ASCII consonant run,numeric input
+has_account_term,Contains an account or authentication term,numeric input
+has_service_term,Contains a payment or support term,numeric input
+has_punycode,At least one component starts with xn--,numeric input
+multi_part_suffix,Short organizational label before a two-letter suffix,numeric input
+suffix_com,Final component equals com,numeric input
+suffix_org,Final component equals org,numeric input
+suffix_net,Final component equals net,numeric input
+suffix_edu,Final component equals edu,numeric input
+suffix_gov,Final component equals gov,numeric input
+suffix_io,Final component equals io,numeric input
+suffix_co,Final component equals co,numeric input
+suffix_de,Final component equals de,numeric input
+suffix_uk,Final component equals uk,numeric input
+suffix_ru,Final component equals ru,numeric input
+suffix_br,Final component equals br,numeric input
+suffix_fr,Final component equals fr,numeric input
+suffix_jp,Final component equals jp,numeric input
+suffix_in,Final component equals in,numeric input
+suffix_it,Final component equals it,numeric input
+suffix_info,Final component equals info,numeric input
+suffix_xyz,Final component equals xyz,numeric input
+suffix_online,Final component equals online,numeric input
+suffix_top,Final component equals top,numeric input
+suffix_site,Final component equals site,numeric input
+label,"1 = phishing, 0 = legitimate (inverted UCI label)",target
+group,SHA-256 of normalized hostname; used only to separate groups,split only
+sample_id,SHA-256 of URL; never used as model input,identifier
+split,"fixed train, validation or test partition",split only
