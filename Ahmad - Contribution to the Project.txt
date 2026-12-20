@@ -1,0 +1,44 @@
+PhishGuard ML | Individual Contribution Statement
+Ahmad Abu Ghdaib | 12217835
+Data Mining & Machine Learning | An-Najah National University
+
+Draft based on the Student 1 assignment. Individual code and test details are pending confirmation.
+
+My assigned role
+
+My part of PhishGuard covers the data, the features used to describe each
+hostname, and the baseline classifiers. I am also responsible for the NumPy
+implementation of K-nearest neighbors (KNN).
+
+Data preparation and feature design
+
+My assignment includes checking the UCI source, removing duplicate URLs,
+and preparing a reproducible sample of 24,000 records. The split keeps
+records with the same normalized hostname together to reduce data leakage.
+The data dictionary documents the 44 input features.
+
+One issue in my area is the effect of a trailing slash. In the original
+training sample, all legitimate URLs had empty paths. The revised feature
+extractor uses the hostname so adding a slash or a page path leaves the
+features unchanged. This also means that pages on the same host receive
+the same score.
+
+Models and verification
+
+My assigned models are the dummy baseline, KNN, Gaussian Naive Bayes and
+logistic regression. My scope includes fold-level preprocessing, the
+distance calculation and voting rules in NumPy KNN, and tests for feature
+extraction, group separation and agreement with scikit-learn.
+
+Shared technical report
+
+Ezziddin Zaben and I prepared the PhishGuard technical report together.
+
+Relevant files
+
+data/ and requirements.txt
+phishguard/prepare.py, features.py, config.py and preprocess.py
+phishguard/baseline_models.py and knn_scratch.py
+tests/test_student1.py
+
+
