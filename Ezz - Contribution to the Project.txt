@@ -1,0 +1,43 @@
+PhishGuard ML | Individual Contribution Statement
+Ezziddin Zaben | 12217880
+Data Mining & Machine Learning | An-Najah National University
+
+Draft based on the Student 2 assignment. Individual code and test details are pending confirmation.
+
+My assigned role
+
+My part of PhishGuard covers the decision tree and random forest, the
+comparison of all classifiers, and the Flask application that displays
+the selected model's predictions.
+
+Experiments and model selection
+
+My assignment includes comparing raw and scaled features, testing a
+ten-feature subset, and measuring how tree depth affects training and
+validation scores. It also covers testing the model with missing values,
+numerical noise and a subgroup of longer hostnames.
+
+The decision rule counts a missed phishing link as five times the cost of
+a false alarm. It limits false alarms to 10% of legitimate validation links.
+Logistic regression achieved the lowest validation cost at a threshold of
+0.41. My evaluation responsibilities include explaining this choice and
+the trade-off between detecting more phishing links and issuing more alerts.
+
+Application and verification
+
+My scope includes connecting the saved pipeline to the Flask form, validating
+input, and explaining the uncalibrated score. It also includes checking
+that path changes leave scores unchanged, comparing both versions on
+4,800 additional hosts, and documenting errors and limitations in the report.
+
+Shared technical report
+
+Ahmad Abu Ghdaib and I prepared the PhishGuard technical report together.
+
+Relevant files
+
+phishguard/advanced_models.py, train.py, evaluate.py and fit_study.py
+phishguard/check_hosts.py and make_report.py
+app.py, templates/, static/ and tests/test_student2.py
+artifacts/ and results/
+
