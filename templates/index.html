@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PhishGuard ML | URL decision support</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand"><span class="mark">PG</span><div><h1>PhishGuard ML</h1><p>URL decision support</p></div></div><span class="local">Offline URL analysis</span></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">MACHINE LEARNING · SECURITY</div>
+      <h2>Assess a link before<br>you open it.</h2>
+      <p>Only the hostname is scored offline. We ignore a leading www., paths and query strings. Different pages on the same host receive the same score.</p>
+      <form method="post">
+        <label for="url">Website URL</label>
+        <div class="inputrow"><input id="url" name="url" type="text" autocomplete="off" spellcheck="false" placeholder="https://example.com" maxlength="4096" value="{{ url }}" required><button type="submit">Analyze URL</button></div>
+        <small>Include http:// or https://.</small>
+      </form>
+      {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    </section>
+    <aside class="model">
+      <div class="eyebrow">ACTIVE MODEL</div>
+      {% if metadata %}
+      <h3>{{ metadata.model }}</h3>
+      <dl><dt>Input features</dt><dd>{{ metadata.count }}</dd><dt>Decision threshold</dt><dd>{{ "%.3f"|format(metadata.threshold) }}</dd><dt>Positive class</dt><dd>Phishing</dd></dl>
+      <p>A threshold selected on validation data reflects a higher assumed cost for missed phishing links.</p>
+      {% else %}<h3>Model unavailable</h3>{% endif %}
+    </aside>
+    {% if result %}
+    <section class="result {{ 'risky' if result.is_phish else 'lower' }}" aria-live="polite">
+      <div class="result-title"><div><div class="eyebrow">MODEL ASSESSMENT</div><h2>{{ "Elevated hostname risk" if result.is_phish else "Lower hostname risk" }}</h2></div><div><strong>{{ "%.3f"|format(result.score) }}</strong><small>Phishing model score</small></div></div>
+      <div class="meter"><div style="width:{{ result.width }}%"></div><i style="left:{{ result.threshold_width }}%"></i></div>
+      <div class="meter-label"><span>0 · lower signal</span><span>Threshold {{ "%.3f"|format(result.threshold) }}</span><span>1 · higher signal</span></div>
+      <div class="feature-grid">{% for label,value in result.features %}<div><small>{{ label }}</small><b>{{ value }}</b></div>{% endfor %}</div>
+      <p class="notice">Model score is uncalibrated and is not a reliable probability. A low score does not establish that a website is safe. Do not open unknown links solely because of this result.</p>
+    </section>
+    {% else %}
+    <section class="empty"><h3>Assessment will appear here</h3><p>Enter an unseen URL to run the saved preprocessing pipeline and classifier.</p></section>
+    {% endif %}
+  </main>
+  <footer>Data Mining &amp; Machine Learning · An-Najah National University · Educational prototype</footer>
+</div>
+</body>
+</html>

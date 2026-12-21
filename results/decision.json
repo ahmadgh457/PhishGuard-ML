@@ -1,0 +1,13 @@
+{
+  "missing_fraction_realized": 0.09915246212121212,
+  "noise_fraction_of_train_iqr": 0.2,
+  "long_host_cutoff_train_q75": 22.0,
+  "selected_model": "Logistic Regression",
+  "threshold": 0.41000000000000003,
+  "positive_class": "phishing",
+  "false_negative_cost": 5,
+  "false_positive_cost": 1,
+  "selection_rule": "minimum validation cost under validation FPR cap, F1 tie-break; reused split",
+  "model_seed": 42,
+  "score_warning": "uncalibrated model score, not a reliable probability"
+}
